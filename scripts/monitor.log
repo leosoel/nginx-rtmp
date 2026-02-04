@@ -1,0 +1,13 @@
+2025-07-16 15:42:19,744 - WARNING -  * Debugger is active!
+2025-07-16 15:42:19,753 - INFO -  * Debugger PIN: 115-942-100
+2025-07-16 15:45:48,368 - INFO -  * Detected change in 'C:\\nginx-rtmp\\scripts\\catch.py', reloading
+2025-07-16 15:45:48,761 - WARNING -  * Debugger is active!
+2025-07-16 15:45:48,770 - INFO -  * Debugger PIN: 115-942-100
+2025-07-16 15:45:54,800 - INFO -  * Detected change in 'C:\\nginx-rtmp\\scripts\\merge.py', reloading
+2025-07-16 15:45:55,194 - WARNING -  * Debugger is active!
+2025-07-16 15:45:55,202 - INFO -  * Debugger PIN: 115-942-100
+2025-07-16 15:46:03,243 - INFO -  * Detected change in 'C:\\nginx-rtmp\\scripts\\player.py', reloading
+2025-07-16 15:46:03,696 - WARNING -  * Debugger is active!
+2025-07-16 15:46:03,705 - INFO -  * Debugger PIN: 115-942-100
+2025-07-16 15:47:33,574 - INFO - 127.0.0.1 - - [16/Jul/2025 15:47:33] "[33mPOST /run HTTP/1.0[0m" 404 -
+2025-07-16 15:49:53,581 - INFO -  * Detected change in 'C:\\nginx-rtmp\\scripts\\app.py', reloading

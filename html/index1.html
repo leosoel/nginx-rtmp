@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>RTMP转FLV监控播放器</title>
+    <script src="https://cdn.jsdelivr.net/npm/flv.js@1.6.2/dist/flv.min.js"></script>
+</head>
+<body>
+    <h1>监控视频流实时播放</h1>
+
+    <div>
+        <video id="videoElement" controls width="800"></video>
+    </div>
+
+    <div>
+        <label for="streamUrl">流地址:</label>
+        <input type="text" id="streamUrl" value="http://localhost/flv?port=1935&app=httpflv&stream=room" size="50">
+        <button id="playBtn">播放</button>
+        <button id="stopBtn">停止</button>
+    </div>
+
+    <div>
+        <p>状态: <span id="status">准备就绪</span></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 获取DOM元素
+            var videoElement = document.getElementById('videoElement');
+            var playBtn = document.getElementById('playBtn');
+            var stopBtn = document.getElementById('stopBtn');
+            var statusText = document.getElementById('status');
+            var streamUrlInput = document.getElementById('streamUrl');
+
+            var flvPlayer = null;
+
+            // 播放按钮事件
+            playBtn.addEventListener('click', function () {
+                if (flvPlayer) {
+                    flvPlayer.unload();
+                    flvPlayer.detachMediaElement();
+                    flvPlayer.destroy();
+                    flvPlayer = null;
+                }
+
+                var streamUrl = streamUrlInput.value;
+
+                if (flvjs.isSupported()) {
+                    flvPlayer = flvjs.createPlayer({
+                        type: 'flv',
+                        url: streamUrl,
+                        isLive: true,
+                        hasAudio: false
+                    });
+
+                    flvPlayer.attachMediaElement(videoElement);
+                    flvPlayer.load();
+
+                    flvPlayer.on(flvjs.Events.ERROR, function (errType, errDetail) {
+                        statusText.textContent = '错误: ' + errType + ' - ' + errDetail;
+                        console.error('播放错误:', errType, errDetail);
+                    });
+
+                    flvPlayer.on(flvjs.Events.METADATA_ARRIVED, function () {
+                        statusText.textContent = '已加载元数据';
+                    });
+
+                    flvPlayer.on(flvjs.Events.STATISTICS_INFO, function (info) {
+                        statusText.textContent = '播放中 | 速度: ' + info.speed.toFixed(2) + 'x';
+                    });
+
+                    flvPlayer.on(flvjs.Events.LOADING_COMPLETE, function () {
+                        statusText.textContent = '加载完成';
+                    });
+
+                    flvPlayer.play();
+                    statusText.textContent = '正在连接...';
+                } else {
+                    statusText.textContent = '错误: 浏览器不支持FLV播放';
+                }
+            });
+
+            // 停止按钮事件
+            stopBtn.addEventListener('click', function () {
+                if (flvPlayer) {
+                    flvPlayer.pause();
+                    flvPlayer.unload();
+                    flvPlayer.detachMediaElement();
+                    flvPlayer.destroy();
+                    flvPlayer = null;
+                    statusText.textContent = '已停止播放';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
